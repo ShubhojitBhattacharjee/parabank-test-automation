@@ -9,7 +9,7 @@ export default defineConfig({
   reporter: [['html'], ['json', { outputFile: 'test-results.json' }]],
   use: {
     baseURL: 'https://parabank.parasoft.com',
-    headless: false,
+    headless: process.env.CI ? true : false,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

@@ -72,8 +72,6 @@ npm test
 # Run tests in headless mode
 npx playwright test --headed=false
 
-# Run tests with UI mode
-npm run test:ui
 
 # Debug tests
 npm run test:debug
@@ -108,8 +106,28 @@ The framework is configured to:
 - Generate trace files for debugging
 - Execute tests serially to maintain state between UI and API tests
 
+## Jenkins CI/CD Integration
+
+This framework is integrated with Jenkins for automated test execution.
+
+### Setup Jenkins Pipeline
+1. Follow the instructions in [jenkins-setup.md](jenkins-setup.md)
+2. The `Jenkinsfile` contains the complete pipeline configuration
+3. Tests automatically run in headless mode in CI environment
+
+### Trigger Test Execution
+- **Manual**: Click "Build Now" in Jenkins job
+- **Automatic**: Configure SCM polling or webhooks
+- **Scheduled**: Set up periodic builds in Jenkins
+
+### View Results
+- HTML reports published automatically after each build
+- Screenshots and videos archived for failed tests
+- Access reports from Jenkins build page
+
 ## Notes
 
 - UI test creates user, performs transactions, and stores account ID and bill amount
 - API test uses the data from UI test to validate transactions
 - Tests must run in order: UI test first, then API test
+- Tests run in headless mode when CI environment variable is set
