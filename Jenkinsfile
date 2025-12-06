@@ -6,7 +6,7 @@ pipeline {
     }
 
     environment {
-        PROJECT_DIR = '/Users/ayon/playwright/parabank-test-automation' // ✅ CHANGE THIS
+        PROJECT_DIR = '/Users/ayon/playwright/parabank-test-automation'
     }
 
     stages {

@@ -25,33 +25,16 @@ Install:
 
 ### 3. Create Jenkins Pipeline Job
 
-#### Option A: Pipeline from SCM (Recommended)
+#### Pipeline Script (Local Testing)
 1. Click `New Item`
-2. Enter job name: `ParaBank-Playwright-Tests`
-3. Select `Pipeline` and click OK
-4. Under `Pipeline` section:
-   - Definition: `Pipeline script from SCM`
-   - SCM: `Git`
-   - Repository URL: Your repository URL
-   - Branch: `*/main` (or your branch)
-   - Script Path: `Jenkinsfile`
-5. Click `Save`
-
-#### Option B: Pipeline Script (Local Testing)
-1. Click `New Item`
-2. Enter job name: `ParaBank-Playwright-Tests`
+2. Enter job name: `playwright-local`
 3. Select `Pipeline` and click OK
 4. Under `Pipeline` section:
    - Definition: `Pipeline script`
    - Copy the content from `Jenkinsfile` into the script box
 5. Click `Save`
 
-### 4. Configure Build Triggers (Optional)
-- **Poll SCM**: Schedule: `H/5 * * * *` (checks every 5 minutes)
-- **GitHub hook trigger**: For automatic builds on push
-- **Build periodically**: Schedule: `H 2 * * *` (runs daily at 2 AM)
-
-### 5. Run the Pipeline
+### 4. Run the Pipeline
 1. Click on your pipeline job
 2. Click `Build Now`
 3. Monitor the build progress in `Console Output`
@@ -59,10 +42,9 @@ Install:
 
 ## Pipeline Stages Explained
 
-1. **Checkout**: Pulls the latest code from repository
-2. **Install Dependencies**: Installs npm packages and Playwright browsers
-3. **Run Tests**: Executes the Playwright test suite
-4. **Publish Reports**: Publishes HTML test reports
+1. **Install Dependencies**: Installs npm packages and Playwright browsers
+2. **Run Tests**: Executes the Playwright test suite
+3. **Publish Reports**: Publishes HTML test reports
 
 ## Accessing Test Reports
 - After build completion, click on the build number
