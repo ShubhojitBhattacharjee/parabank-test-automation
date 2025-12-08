@@ -1,10 +1,14 @@
 import { Page, Locator } from '@playwright/test';
+import { TestDataGenerator } from '../utils/TestDataGenerator';
+import { User } from '../types/User';
 
 export abstract class BasePage {
   protected page: Page;
+  protected testUser: User;
 
   constructor(page: Page) {
     this.page = page;
+    this.testUser = TestDataGenerator.generateRandomUser();
   }
 
   async navigateTo(url: string): Promise<void> {

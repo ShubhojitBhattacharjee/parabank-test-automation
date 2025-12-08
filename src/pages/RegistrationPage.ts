@@ -1,6 +1,5 @@
 import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
-import { User } from '../types/User';
 
 export class RegistrationPage extends BasePage {
   private readonly firstNameInput: Locator;
@@ -16,6 +15,7 @@ export class RegistrationPage extends BasePage {
   private readonly confirmPasswordInput: Locator;
   private readonly registerButton: Locator;
   private readonly registerLink: Locator;
+  private readonly title: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -32,28 +32,29 @@ export class RegistrationPage extends BasePage {
     this.confirmPasswordInput = page.locator('input[name="repeatedPassword"]');
     this.registerButton = page.locator('input[value="Register"]');
     this.registerLink = page.locator('a[href="register.htm"]');
+    this.title = page.locator('h1.title');
   }
 
   async navigateToRegistration(): Promise<void> {
     await this.clickElement(this.registerLink);
   }
 
-  async registerUser(user: User): Promise<void> {
-    await this.fillInput(this.firstNameInput, user.firstName);
-    await this.fillInput(this.lastNameInput, user.lastName);
-    await this.fillInput(this.addressInput, user.address);
-    await this.fillInput(this.cityInput, user.city);
-    await this.fillInput(this.stateInput, user.state);
-    await this.fillInput(this.zipCodeInput, user.zipCode);
-    await this.fillInput(this.phoneInput, user.phoneNumber);
-    await this.fillInput(this.ssnInput, user.ssn);
-    await this.fillInput(this.usernameInput, user.username);
-    await this.fillInput(this.passwordInput, user.password);
-    await this.fillInput(this.confirmPasswordInput, user.password);
+  async registerUser(): Promise<void> {
+    await this.fillInput(this.firstNameInput, this.testUser.firstName);
+    await this.fillInput(this.lastNameInput, this.testUser.lastName);
+    await this.fillInput(this.addressInput, this.testUser.address);
+    await this.fillInput(this.cityInput, this.testUser.city);
+    await this.fillInput(this.stateInput, this.testUser.state);
+    await this.fillInput(this.zipCodeInput, this.testUser.zipCode);
+    await this.fillInput(this.phoneInput, this.testUser.phoneNumber);
+    await this.fillInput(this.ssnInput, this.testUser.ssn);
+    await this.fillInput(this.usernameInput, this.testUser.username);
+    await this.fillInput(this.passwordInput, this.testUser.password);
+    await this.fillInput(this.confirmPasswordInput, this.testUser.password);
     await this.clickElement(this.registerButton);
   }
 
   async isRegistrationSuccessful(): Promise<boolean> {
-    return await this.page.locator('h1.title').isVisible();
+    return await this.title.isVisible();
   }
 }

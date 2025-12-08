@@ -7,7 +7,6 @@ import { AccountsOverviewPage } from '../../src/pages/AccountsOverviewPage';
 import { TransferFundsPage } from '../../src/pages/TransferFundsPage';
 import { BillPayPage } from '../../src/pages/BillPayPage';
 import { TestDataGenerator } from '../../src/utils/TestDataGenerator';
-import { User } from '../../src/types/User';
 import { ApiClient } from '../../src/utils/ApiClient';
 
 test.describe.serial('Para Bank Tests', () => {
@@ -18,7 +17,6 @@ test.describe.serial('Para Bank Tests', () => {
   let accountsOverviewPage: AccountsOverviewPage;
   let transferFundsPage: TransferFundsPage;
   let billPayPage: BillPayPage;
-  let testUser: User;
   let savingsAccountId: string;
   let billAmount: string;
 
@@ -30,7 +28,6 @@ test.describe.serial('Para Bank Tests', () => {
     accountsOverviewPage = new AccountsOverviewPage(page);
     transferFundsPage = new TransferFundsPage(page);
     billPayPage = new BillPayPage(page);
-    testUser = TestDataGenerator.generateRandomUser();
 
     // Navigate to Para bank application
     await page.goto('/');
@@ -39,14 +36,14 @@ test.describe.serial('Para Bank Tests', () => {
 
     // Step 2: Create a new user from user registration page
     await registrationPage.navigateToRegistration();
-    await registrationPage.registerUser(testUser);
+    await registrationPage.registerUser();
     expect(await registrationPage.isRegistrationSuccessful()).toBeTruthy();
 
     // Logout after registration
     await loginPage.logout();
 
     // Step 3: Login to the application with the user created in step 2
-    await loginPage.login(testUser.username, testUser.password);
+    await loginPage.login();
     expect(await loginPage.isLoggedIn()).toBeTruthy();
 
     // Step 4: Verify if the Global navigation menu in home page is working as expected

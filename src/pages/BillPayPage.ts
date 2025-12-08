@@ -1,5 +1,6 @@
 import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { TestDataGenerator } from '../utils/TestDataGenerator';
 
 export class BillPayPage extends BasePage {
   private readonly payeeNameInput: Locator;
@@ -32,14 +33,15 @@ export class BillPayPage extends BasePage {
   }
 
   async payBill(amount: string, fromAccount: string): Promise<void> {
-    await this.fillInput(this.payeeNameInput, 'Test Payee');
-    await this.fillInput(this.addressInput, '123 Test St');
-    await this.fillInput(this.cityInput, 'Test City');
-    await this.fillInput(this.stateInput, 'Test State');
-    await this.fillInput(this.zipCodeInput, '12345');
-    await this.fillInput(this.phoneInput, '555-123-4567');
-    await this.fillInput(this.accountInput, '12345');
-    await this.fillInput(this.verifyAccountInput, '12345');
+    const payeeData = TestDataGenerator.generatePayeeData();
+    await this.fillInput(this.payeeNameInput, payeeData.name);
+    await this.fillInput(this.addressInput, payeeData.address);
+    await this.fillInput(this.cityInput, payeeData.city);
+    await this.fillInput(this.stateInput, payeeData.state);
+    await this.fillInput(this.zipCodeInput, payeeData.zipCode);
+    await this.fillInput(this.phoneInput, payeeData.phone);
+    await this.fillInput(this.accountInput, payeeData.account);
+    await this.fillInput(this.verifyAccountInput, payeeData.account);
     await this.fillInput(this.amountInput, amount);
     await this.fromAccountSelect.selectOption(fromAccount);
     await this.sendPaymentButton.scrollIntoViewIfNeeded();

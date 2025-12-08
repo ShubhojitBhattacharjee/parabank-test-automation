@@ -15,9 +15,9 @@ export class LoginPage extends BasePage {
     this.logoutLink = page.locator('a[href*="logout.htm"]');
   }
 
-  async login(username: string, password: string): Promise<void> {
-    await this.fillInput(this.usernameInput, username);
-    await this.fillInput(this.passwordInput, password);
+  async login(): Promise<void> {
+    await this.fillInput(this.usernameInput, this.testUser.username);
+    await this.fillInput(this.passwordInput, this.testUser.password);
     await this.clickElement(this.loginButton);
   }
 
